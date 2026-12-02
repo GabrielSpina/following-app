@@ -13,7 +13,7 @@ As duas contas com acesso ao repositório podem ler os dados compartilhados. O p
 ## Indicadores
 
 - Progresso é a proporção de aulas ou etapas estudadas. A contagem de concluídas aparece à parte.
-- A média diária divide por 30 os minutos da janela que começa no 30º dia de segunda a sexta contado para trás a partir de hoje, no fuso de São Paulo. A janela inclui hoje e conta em dobro os minutos de sábados e domingos. Dias sem estudo somam zero. Durações planejadas importadas são estimativas.
+- A média diária divide por 30 os minutos da janela que começa no 30º dia útil contado para trás a partir de hoje, no fuso de São Paulo. O calendário exclui sábados, domingos e feriados nacionais brasileiros, incluindo a Sexta-feira da Paixão, conforme o calendário federal. Dias úteis sem estudo somam zero. Sessões de fim de semana somam minutos em dobro e sessões em feriados de segunda a sexta somam minutos com peso normal. Durações planejadas importadas são estimativas.
 - Aproveitamento divide os pontos obtidos pelos pontos possíveis, usando o último exercício avaliado de cada aula.
 - O cronograma inicial mostra os marcos recuperados. Após cada exercício final respondido, a sessão de estudo atualiza o progresso no repositório privado conforme o AGENTS.md de dados.
 

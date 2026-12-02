@@ -1,5 +1,5 @@
 import { connect } from "./github.mjs?v=read-only";
-import { summarize } from "./metrics.mjs?v=30-weekdays";
+import { summarize } from "./metrics.mjs?v=30-business-days";
 
 const find = selector => document.querySelector(selector);
 const login = find("#login");
@@ -34,7 +34,7 @@ function renderCourse(course) {
   field(".progress-note").textContent = `${metrics.studied.size} de ${course.total} aulas ou etapas estudadas`;
   field(".complete").textContent = `${metrics.completed.size} / ${course.total}`;
   field(".time").textContent = number.format(metrics.average) + " min";
-  field(".time").title = "Últimos 30 dias de segunda a sexta. Dias sem estudo contam como zero. Sábados e domingos contam em dobro." +
+  field(".time").title = "Últimos 30 dias úteis, excluindo feriados nacionais. Fins de semana somam minutos em dobro e feriados em dia de semana somam minutos normalmente." +
     (metrics.estimatedTime ? " Inclui estimativas." : "");
   field(".score").textContent = metrics.score === null ? "—" : number.format(metrics.score) + "%";
   field(".score").title = metrics.graded ? `${metrics.graded} exercício(s) com nota` : "Sem exercícios avaliados";
