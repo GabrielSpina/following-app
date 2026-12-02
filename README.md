@@ -1,6 +1,6 @@
 # Following
 
-Painel de estudos em HTML, CSS e JavaScript, publicado no GitHub Pages. Os registros são lidos e gravados no repositório privado `GabrielSpina/following-app-dados`. A chave de acesso existe em memória durante a sessão.
+Painel de estudos em HTML, CSS e JavaScript, publicado no GitHub Pages. Os registros são lidos e gravados no repositório privado `GabrielSpina/following-app-dados`. A chave de acesso fica no armazenamento de sessão do navegador para restaurar o acesso ao recarregar a aba. O botão **Sair** remove a chave salva.
 
 ## Acesso
 

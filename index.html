@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <title>Following · Estudos</title>
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js?v=26b8b51"></script>
+  <script type="module" src="app.js?v=session-1"></script>
 </head>
 <body>
   <header class="top"><div class="wrap"><span class="brand">Following<span class="period">.</span></span><button id="logout" hidden>Sair</button></div></header>
@@ -15,7 +15,7 @@
     <p class="lead">Acompanhe aulas, tempo de estudo e exercícios por pessoa.</p>
     <form id="login" class="card">
       <h2>Conectar ao GitHub</h2>
-      <p>Use sua chave de acesso ao repositório privado de estudos. A chave fica em memória até você sair ou fechar esta página.</p>
+      <p>Use sua chave de acesso ao repositório privado de estudos. A sessão é mantida nesta aba ao recarregar. Use Sair para apagar a chave salva na aba.</p>
       <label>Token do GitHub<input name="token" type="password" autocomplete="off" required></label>
       <button class="primary">Entrar</button>
     </form>

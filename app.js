@@ -7,6 +7,7 @@ const logout = find("#logout");
 const dashboard = find("#dashboard");
 const status = find("#status");
 const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+const sessionKey = "following.github-token";
 let client;
 let state;
 let selected;
@@ -147,12 +148,18 @@ function render() {
   courses.append(add);
 }
 
-login.addEventListener("submit", async event => {
-  event.preventDefault();
-  if (busy) return;
-  const token = login.elements.token.value.trim();
-  if (!token) return;
-  login.reset();
+function sessionToken(token) {
+  try {
+    if (token === undefined) return sessionStorage.getItem(sessionKey);
+    if (token === null) sessionStorage.removeItem(sessionKey);
+    else sessionStorage.setItem(sessionKey, token);
+  } catch {
+    // The panel can still connect when the browser blocks storage.
+  }
+  return null;
+}
+
+async function signIn(token) {
   setBusy(true);
   showStatus("Conectando ao GitHub…");
   try {
@@ -163,19 +170,33 @@ login.addEventListener("submit", async event => {
     selected = (state.profiles.find(item => item.github?.toLowerCase() === account) ?? state.profiles[0]).id;
     client = connection;
     render();
+    sessionToken(token);
     login.hidden = true;
     logout.hidden = false;
     dashboard.hidden = false;
     showStatus("");
     find("#profiles button[aria-pressed=true]").focus();
   } catch (error) {
+    if ([401, 404].includes(error.status) && sessionToken() === token) {
+      sessionToken(null);
+    }
     showStatus(error.message, true);
   } finally {
     setBusy(false);
   }
+}
+
+login.addEventListener("submit", event => {
+  event.preventDefault();
+  if (busy) return;
+  const token = login.elements.token.value.trim();
+  if (!token) return;
+  login.reset();
+  return signIn(token);
 });
 
 logout.addEventListener("click", () => {
+  sessionToken(null);
   client = state = selected = account = null;
   find("#profiles").replaceChildren();
   find("#courses").replaceChildren();
@@ -185,3 +206,6 @@ logout.addEventListener("click", () => {
   showStatus("");
   login.elements.token.focus();
 });
+
+const savedToken = sessionToken();
+if (savedToken) signIn(savedToken);
