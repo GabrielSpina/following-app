@@ -148,15 +148,31 @@ function render() {
   courses.append(add);
 }
 
-function sessionToken(token) {
+function readToken(storage) {
   try {
-    if (token === undefined) return sessionStorage.getItem(sessionKey);
-    if (token === null) sessionStorage.removeItem(sessionKey);
-    else sessionStorage.setItem(sessionKey, token);
+    return window[storage].getItem(sessionKey);
   } catch {
-    // The panel can still connect when the browser blocks storage.
+    return null;
   }
-  return null;
+}
+
+function forgetToken() {
+  for (const storage of ["localStorage", "sessionStorage"]) {
+    try {
+      window[storage].removeItem(sessionKey);
+    } catch {
+      // The browser may deny access to one of the storage areas.
+    }
+  }
+}
+
+function rememberToken(token) {
+  try {
+    window.localStorage.setItem(sessionKey, token);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function signIn(token) {
@@ -170,15 +186,15 @@ async function signIn(token) {
     selected = (state.profiles.find(item => item.github?.toLowerCase() === account) ?? state.profiles[0]).id;
     client = connection;
     render();
-    sessionToken(token);
+    const remembered = rememberToken(token);
     login.hidden = true;
     logout.hidden = false;
     dashboard.hidden = false;
-    showStatus("");
+    showStatus(remembered ? "" : "O navegador bloqueou o armazenamento local. O login pode ser solicitado ao recarregar.", !remembered);
     find("#profiles button[aria-pressed=true]").focus();
   } catch (error) {
-    if ([401, 404].includes(error.status) && sessionToken() === token) {
-      sessionToken(null);
+    if (error.status === 401 && (readToken("localStorage") === token || readToken("sessionStorage") === token)) {
+      forgetToken();
     }
     showStatus(error.message, true);
   } finally {
@@ -196,7 +212,7 @@ login.addEventListener("submit", event => {
 });
 
 logout.addEventListener("click", () => {
-  sessionToken(null);
+  forgetToken();
   client = state = selected = account = null;
   find("#profiles").replaceChildren();
   find("#courses").replaceChildren();
@@ -207,5 +223,5 @@ logout.addEventListener("click", () => {
   login.elements.token.focus();
 });
 
-const savedToken = sessionToken();
+const savedToken = readToken("localStorage") ?? readToken("sessionStorage");
 if (savedToken) signIn(savedToken);

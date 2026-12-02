@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <title>Following · Estudos</title>
-  <link rel="stylesheet" href="styles.css?v=compact-cards">
-  <script type="module" src="app.js?v=session-1"></script>
+  <link rel="stylesheet" href="styles.css?v=course-rows">
+  <script type="module" src="app.js?v=remember-login"></script>
 </head>
 <body>
   <header class="top"><div class="wrap"><span class="brand">Following<span class="period">.</span></span><button id="logout" hidden>Sair</button></div></header>
@@ -15,7 +15,7 @@
     <p class="lead">Acompanhe aulas, tempo de estudo e exercícios por pessoa.</p>
     <form id="login" class="card">
       <h2>Conectar ao GitHub</h2>
-      <p>Use sua chave de acesso ao repositório privado de estudos. A sessão é mantida nesta aba ao recarregar. Use Sair para apagar a chave salva na aba.</p>
+      <p>Use sua chave de acesso ao repositório privado de estudos. O navegador lembra o acesso neste dispositivo. Use Sair para apagar a chave salva.</p>
       <label>Token do GitHub<input name="token" type="password" autocomplete="off" required></label>
       <button class="primary">Entrar</button>
     </form>
@@ -27,18 +27,22 @@
   </main>
   <template id="course">
     <article class="card course">
-      <h3></h3>
-      <div class="progress-heading"><span>Progresso da trilha</span><strong></strong></div>
-      <progress max="100"></progress>
-      <p class="progress-note"></p>
+      <div class="course-progress">
+        <h3></h3>
+        <div class="progress-heading"><span>Progresso da trilha</span><strong></strong></div>
+        <progress max="100"></progress>
+        <p class="progress-note"></p>
+      </div>
       <div class="metrics">
         <div><span>Concluídas</span><strong class="complete"></strong></div>
         <div><span>Tempo médio</span><strong class="time"></strong><small>Por dia com tempo registrado</small></div>
         <div><span>Aproveitamento</span><strong class="score"></strong><small class="score-note"></small></div>
       </div>
-      <p class="next"></p>
-      <details class="schedule" hidden><summary>Cronograma</summary><ol></ol></details>
-      <details class="history" hidden><summary>Registros de estudo</summary><ul></ul></details>
+      <div class="course-details">
+        <p class="next"></p>
+        <details class="schedule" hidden><summary>Cronograma</summary><ol></ol></details>
+        <details class="history" hidden><summary>Registros de estudo</summary><ul></ul></details>
+      </div>
     </article>
   </template>
   <template id="new-course">
