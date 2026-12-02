@@ -21,7 +21,7 @@ h1{
 }
 h2,h3{margin:0 0 .75rem;line-height:1.2}
 p{line-height:1.6}
-.lead,.progress-note,.next,small{color:var(--muted)}
+.lead,.progress-note,.next{color:var(--muted)}
 .lead{margin:.55rem 0 1rem}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:.35rem;box-shadow:-.2rem .25rem .7rem #6c44351a;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}
 #login{max-width:35rem}
@@ -52,22 +52,17 @@ progress::-webkit-progress-bar{background:#e0d2cb}
 progress::-webkit-progress-value{background:var(--accent)}
 progress::-moz-progress-bar{background:var(--accent)}
 .progress-note{margin:.3rem 0 0;font-size:.875rem}
-.metrics{background:#f1e8e2;border-radius:.25rem;padding:.35rem .65rem}
-.metrics div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.1rem .5rem;padding:.35rem 0}
+.metrics{background:#f1e8e2;border-radius:.25rem;padding:.15rem .6rem}
+.metrics div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.4rem;padding:.25rem 0}
 .metrics div + div{border-top:1px solid var(--line)}
-.metrics strong{font-size:1rem;text-align:right}
-.metrics span{font-size:.875rem}
-.metrics small{grid-column:1 / -1;font-size:.8125rem}
+.metrics strong{font-size:.875rem;text-align:right;white-space:nowrap}
+.metrics span{font-size:.8125rem}
 .next{margin:.55rem 0;font-size:.875rem}
 .next:empty{display:none}
 details:not(.card){border-top:1px solid var(--line);padding-top:.45rem;margin-top:.45rem}
 .course-details:not(:has(.next:not(:empty),details:not([hidden]))){display:none}
 @media(min-width:49rem){
-  .course{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;column-gap:1.5rem}
-  .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:.5rem 0}
-  .metrics div{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;padding:.15rem .75rem}
-  .metrics div + div{border-top:0;border-left:1px solid var(--line)}
-  .metrics strong{text-align:left}
+  .course{grid-template-columns:minmax(0,1fr) minmax(11.75rem,20%);align-items:center;column-gap:1.5rem}
   .course-details{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1rem;border-top:1px solid var(--line);padding-top:.55rem}
   .course-details .next{flex:1 1 18rem;margin:0}
   .course-details details{border:0;margin:0;padding:0}

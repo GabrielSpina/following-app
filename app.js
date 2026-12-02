@@ -34,9 +34,9 @@ function renderCourse(course) {
   field(".progress-note").textContent = `${metrics.studied.size} de ${course.total} aulas ou etapas estudadas`;
   field(".complete").textContent = `${metrics.completed.size} / ${course.total}`;
   field(".time").textContent = metrics.average === null ? "—" : number.format(metrics.average) + " min";
-  if (metrics.estimatedTime) field(".time + small").textContent += " · inclui estimativas";
+  field(".time").title = "Por dia com tempo registrado" + (metrics.estimatedTime ? " · inclui estimativas" : "");
   field(".score").textContent = metrics.score === null ? "—" : number.format(metrics.score) + "%";
-  field(".score-note").textContent = metrics.graded ? `${metrics.graded} exercício(s) com nota` : "Sem exercícios avaliados";
+  field(".score").title = metrics.graded ? `${metrics.graded} exercício(s) com nota` : "Sem exercícios avaliados";
   const next = course.next;
   const reminders = [];
   if (next && !metrics.completed.has(next.lesson)) reminders.push(next.text);
