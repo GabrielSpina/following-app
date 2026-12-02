@@ -1,14 +1,14 @@
 # Following
 
-Painel de estudos em HTML, CSS e JavaScript, publicado no GitHub Pages. Os registros são lidos e gravados no repositório privado `GabrielSpina/following-app-dados`. A chave de acesso fica no armazenamento local do navegador para restaurar o acesso em novas abas e visitas. O botão **Sair** remove a chave salva.
+Painel de estudos em HTML, CSS e JavaScript, publicado no GitHub Pages. O painel lê os registros do repositório privado `GabrielSpina/following-app-dados`. A chave de acesso fica no armazenamento local do navegador para restaurar o acesso em novas abas e visitas. O botão **Sair** remove a chave salva.
 
 ## Acesso
 
-Gabriel pode gerar um [token fine-grained](https://github.com/settings/personal-access-tokens/new) restrito a `following-app-dados`, com permissão **Contents: Read and write**. Abra o painel e informe a chave.
+Gabriel pode gerar um [token fine-grained](https://github.com/settings/personal-access-tokens/new) restrito a `following-app-dados`, com permissão **Contents: Read**. Abra o painel e informe a chave.
 
 Para vincular o segundo perfil, cadastre o login do GitHub da pessoa no campo `github` desse perfil, em `estudos.json`, e convide a conta como colaboradora do repositório privado. Após aceitar, ela pode usar um token próprio compatível com acesso de colaborador. O [GitHub documenta a limitação dos tokens fine-grained para colaboradores e o escopo mais amplo dos tokens classic](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
 
-As duas contas com acesso ao repositório podem ler os dados compartilhados. O painel permite adicionar trilhas no perfil da conta autenticada. A permissão de escrita no GitHub vale para o repositório inteiro.
+As duas contas com acesso ao repositório podem ler os dados compartilhados. O painel agrupa as trilhas por pessoa na mesma página. O cadastro de trilhas e as atualizações são feitos em estudos.json no repositório privado.
 
 ## Indicadores
 

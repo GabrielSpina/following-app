@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <title>Following · Estudos</title>
-  <link rel="stylesheet" href="styles.css?v=coral-studio">
-  <script type="module" src="app.js?v=remember-login"></script>
+  <link rel="stylesheet" href="styles.css?v=profile-groups">
+  <script type="module" src="app.js?v=profile-groups"></script>
 </head>
 <body>
   <header class="top"><div class="wrap"><span class="brand">Following<span class="period">.</span></span><button id="logout" hidden>Sair</button></div></header>
@@ -20,9 +20,8 @@
       <button class="primary">Entrar</button>
     </form>
     <p id="status" role="status" aria-live="polite"></p>
-    <section id="dashboard" hidden>
+    <section id="dashboard" tabindex="-1" hidden>
       <div id="profiles"></div>
-      <div id="courses"></div>
     </section>
   </main>
   <template id="course">
@@ -44,15 +43,6 @@
         <details class="history" hidden><summary>Registros de estudo</summary><ul></ul></details>
       </div>
     </article>
-  </template>
-  <template id="new-course">
-    <details class="card"><summary>Adicionar trilha</summary>
-      <form class="entry-form">
-        <label>Nome da trilha<input name="title" maxlength="80" required></label>
-        <label>Total de aulas ou etapas<input type="number" name="total" min="1" max="10000" required></label>
-        <button class="primary">Criar trilha</button>
-      </form>
-    </details>
   </template>
 </body>
 </html>

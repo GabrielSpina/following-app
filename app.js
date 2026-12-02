@@ -1,4 +1,4 @@
-import { connect } from "./github.mjs";
+import { connect } from "./github.mjs?v=read-only";
 import { summarize } from "./metrics.mjs";
 
 const find = selector => document.querySelector(selector);
@@ -8,10 +8,6 @@ const dashboard = find("#dashboard");
 const status = find("#status");
 const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 const sessionKey = "following.github-token";
-let client;
-let state;
-let selected;
-let account;
 let busy = false;
 
 function showStatus(message, error = false) {
@@ -22,28 +18,8 @@ function showStatus(message, error = false) {
 function setBusy(value) {
   busy = value;
   logout.disabled = value;
-  for (const button of document.querySelectorAll("form button, #profiles button")) {
+  for (const button of document.querySelectorAll("#login button")) {
     button.disabled = value;
-  }
-}
-
-async function save(change) {
-  setBusy(true);
-  showStatus("Salvando no GitHub…");
-  try {
-    state = await client.update(current => {
-      const profile = current.profiles.find(item => item.id === selected);
-      if (profile?.github?.toLowerCase() !== account) {
-        throw new Error("Este perfil pertence a outra conta.");
-      }
-      return change(profile);
-    });
-    render();
-    showStatus("Registro salvo.");
-  } catch (error) {
-    showStatus(error.message, true);
-  } finally {
-    setBusy(false);
   }
 }
 
@@ -95,57 +71,30 @@ function renderCourse(course) {
   return card;
 }
 
-function render() {
-  const tabs = find("#profiles");
-  const courses = find("#courses");
-  tabs.replaceChildren();
-  courses.replaceChildren();
-  for (const profile of state.profiles) {
-    const button = document.createElement("button");
-    button.textContent = profile.name;
-    button.setAttribute("aria-pressed", String(profile.id === selected));
-    button.addEventListener("click", () => {
-      selected = profile.id;
-      showStatus("");
-      render();
-      [...tabs.children].find(item => item.getAttribute("aria-pressed") === "true")?.focus();
-    });
-    tabs.append(button);
-  }
-  const profile = state.profiles.find(item => item.id === selected);
-  const editable = profile.github?.toLowerCase() === account;
-  const heading = document.createElement("h2");
-  heading.textContent = "Trilhas de " + profile.name;
-  courses.append(heading);
-  if (!profile.courses.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "Nenhuma trilha cadastrada.";
-    courses.append(empty);
-  }
-  for (const course of profile.courses) courses.append(renderCourse(course));
-  if (!editable) return;
-  const add = find("#new-course").content.firstElementChild.cloneNode(true);
-  let pendingCourse;
-  add.querySelector("form").addEventListener("submit", event => {
-    event.preventDefault();
-    if (busy) return;
-    const data = new FormData(event.target);
-    const title = data.get("title").trim();
-    const total = Number(data.get("total"));
-    if (!title) {
-      showStatus("Informe o nome da trilha.", true);
-      return;
+function render(profiles) {
+  const container = find("#profiles");
+  container.replaceChildren();
+  for (const [index, profile] of profiles.entries()) {
+    const group = document.createElement("section");
+    group.className = "profile";
+    const heading = document.createElement("h2");
+    heading.id = "profile-heading-" + index;
+    heading.textContent = profile.name;
+    group.setAttribute("aria-labelledby", heading.id);
+    group.append(heading);
+
+    const courses = document.createElement("div");
+    courses.className = "courses";
+    if (!profile.courses.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Nenhuma trilha cadastrada.";
+      courses.append(empty);
     }
-    if (pendingCourse?.title !== title || pendingCourse.total !== total) {
-      pendingCourse = { id: crypto.randomUUID(), title, total, entries: [] };
-    }
-    save(current => {
-      if (current.courses.some(item => item.id === pendingCourse.id)) return false;
-      current.courses.push(pendingCourse);
-      return true;
-    });
-  });
-  courses.append(add);
+    for (const course of profile.courses) courses.append(renderCourse(course));
+    group.append(courses);
+    container.append(group);
+  }
 }
 
 function readToken(storage) {
@@ -179,19 +128,14 @@ async function signIn(token) {
   setBusy(true);
   showStatus("Conectando ao GitHub…");
   try {
-    const connection = connect(token);
-    const [data, user] = await Promise.all([connection.read(), connection.user()]);
-    account = user.login.toLowerCase();
-    state = data.state;
-    selected = (state.profiles.find(item => item.github?.toLowerCase() === account) ?? state.profiles[0]).id;
-    client = connection;
-    render();
+    const data = await connect(token);
+    render(data.profiles);
     const remembered = rememberToken(token);
     login.hidden = true;
     logout.hidden = false;
     dashboard.hidden = false;
     showStatus(remembered ? "" : "O navegador bloqueou o armazenamento local. O login pode ser solicitado ao recarregar.", !remembered);
-    find("#profiles button[aria-pressed=true]").focus();
+    dashboard.focus();
   } catch (error) {
     if (error.status === 401 && (readToken("localStorage") === token || readToken("sessionStorage") === token)) {
       forgetToken();
@@ -213,9 +157,7 @@ login.addEventListener("submit", event => {
 
 logout.addEventListener("click", () => {
   forgetToken();
-  client = state = selected = account = null;
   find("#profiles").replaceChildren();
-  find("#courses").replaceChildren();
   dashboard.hidden = true;
   logout.hidden = true;
   login.hidden = false;
