@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Following · Estudos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap"><span class="brand">Following<span class="period">.</span></span><button id="logout" hidden>Sair</button></div></header>
+  <main class="wrap">
+    <h1>Painel de estudos</h1>
+    <p class="lead">Acompanhe aulas, tempo de estudo e exercícios por pessoa.</p>
+    <form id="login" class="card">
+      <h2>Conectar ao GitHub</h2>
+      <p>Use sua chave de acesso ao repositório privado de estudos. A chave fica em memória até você sair ou fechar esta página.</p>
+      <label>Token do GitHub<input name="token" type="password" autocomplete="off" required></label>
+      <button class="primary">Entrar</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="dashboard" hidden>
+      <div id="profiles"></div>
+      <div id="courses"></div>
+    </section>
+  </main>
+  <template id="course">
+    <article class="card course">
+      <h3></h3>
+      <div class="progress-heading"><span>Progresso da trilha</span><strong></strong></div>
+      <progress max="100"></progress>
+      <p class="progress-note"></p>
+      <div class="metrics">
+        <div><span>Concluídas</span><strong class="complete"></strong></div>
+        <div><span>Tempo médio</span><strong class="time"></strong><small>Por dia com tempo registrado</small></div>
+        <div><span>Aproveitamento</span><strong class="score"></strong><small class="score-note"></small></div>
+      </div>
+      <p class="next"></p>
+      <details class="schedule" hidden><summary>Cronograma</summary><ol></ol></details>
+      <details class="history" hidden><summary>Registros de estudo</summary><ul></ul></details>
+      <details class="new-entry" hidden>
+        <summary>Registrar estudo</summary>
+        <form class="entry-form">
+          <label>Data<input type="date" name="date" required></label>
+          <label>Aula ou etapa<input type="number" name="lesson" min="1" required></label>
+          <label>Minutos de estudo<input type="number" name="minutes" min="1" max="1440"></label>
+          <label>Status<select name="progress"><option value="">Sem alteração</option><option value="studied">Estudada</option><option value="complete">Concluída</option></select></label>
+          <label>Pontos obtidos<input type="number" name="earned" min="0" step="any"></label>
+          <label>Pontos possíveis<input type="number" name="possible" min="0.01" step="any"></label>
+          <button class="primary">Salvar registro</button>
+        </form>
+      </details>
+    </article>
+  </template>
+  <template id="new-course">
+    <details class="card"><summary>Adicionar trilha</summary>
+      <form class="entry-form">
+        <label>Nome da trilha<input name="title" maxlength="80" required></label>
+        <label>Total de aulas ou etapas<input type="number" name="total" min="1" max="10000" required></label>
+        <button class="primary">Criar trilha</button>
+      </form>
+    </details>
+  </template>
+</body>
+</html>
