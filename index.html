@@ -39,18 +39,6 @@
       <p class="next"></p>
       <details class="schedule" hidden><summary>Cronograma</summary><ol></ol></details>
       <details class="history" hidden><summary>Registros de estudo</summary><ul></ul></details>
-      <details class="new-entry" hidden>
-        <summary>Registrar estudo</summary>
-        <form class="entry-form">
-          <label>Data<input type="date" name="date" required></label>
-          <label>Aula ou etapa<input type="number" name="lesson" min="1" required></label>
-          <label>Minutos de estudo<input type="number" name="minutes" min="1" max="1440"></label>
-          <label>Status<select name="progress"><option value="">Sem alteração</option><option value="studied">Estudada</option><option value="complete">Concluída</option></select></label>
-          <label>Pontos obtidos<input type="number" name="earned" min="0" step="any"></label>
-          <label>Pontos possíveis<input type="number" name="possible" min="0.01" step="any"></label>
-          <button class="primary">Salvar registro</button>
-        </form>
-      </details>
     </article>
   </template>
   <template id="new-course">

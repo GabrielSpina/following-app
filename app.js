@@ -7,7 +7,6 @@ const logout = find("#logout");
 const dashboard = find("#dashboard");
 const status = find("#status");
 const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
-const date = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Sao_Paulo" });
 let client;
 let state;
 let selected;
@@ -47,7 +46,7 @@ async function save(change) {
   }
 }
 
-function renderCourse(course, editable) {
+function renderCourse(course) {
   const card = find("#course").content.firstElementChild.cloneNode(true);
   const field = selector => card.querySelector(selector);
   const metrics = summarize(course);
@@ -92,44 +91,6 @@ function renderCourse(course, editable) {
     }
   }
 
-  field(".new-entry").hidden = !editable;
-  const form = field("form");
-  form.elements.date.value = date.format(new Date());
-  form.elements.date.max = form.elements.date.value;
-  form.elements.lesson.max = course.total;
-  let pendingEntry;
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    if (busy) return;
-    const data = new FormData(form);
-    const entry = {
-      date: data.get("date"), lesson: Number(data.get("lesson")),
-      minutes: Number(data.get("minutes")) || null, progress: data.get("progress") || null
-    };
-    const earned = data.get("earned");
-    const possible = data.get("possible");
-    if (earned !== "" || possible !== "") {
-      if (earned === "" || possible === "" || Number(earned) > Number(possible)) {
-        showStatus("Preencha os dois campos de nota. Os pontos obtidos devem caber no total.", true);
-        return;
-      }
-      entry.grade = { earned: Number(earned), possible: Number(possible) };
-    }
-    if (!entry.minutes && !entry.progress && !entry.grade) {
-      showStatus("Informe o tempo, o status ou o resultado do exercício.", true);
-      return;
-    }
-    const key = JSON.stringify(entry);
-    if (pendingEntry?.key !== key) pendingEntry = { key, id: crypto.randomUUID() };
-    entry.id = pendingEntry.id;
-    save(profile => {
-      const target = profile.courses.find(item => item.id === course.id);
-      if (!target || entry.lesson > target.total) throw new Error("A trilha mudou. Reabra o painel.");
-      if (target.entries.some(item => item.id === entry.id)) return false;
-      target.entries.push(entry);
-      return true;
-    });
-  });
   return card;
 }
 
@@ -160,7 +121,7 @@ function render() {
     empty.textContent = "Nenhuma trilha cadastrada.";
     courses.append(empty);
   }
-  for (const course of profile.courses) courses.append(renderCourse(course, editable));
+  for (const course of profile.courses) courses.append(renderCourse(course));
   if (!editable) return;
   const add = find("#new-course").content.firstElementChild.cloneNode(true);
   let pendingCourse;
