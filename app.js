@@ -62,7 +62,11 @@ function renderCourse(course, editable) {
   field(".score").textContent = metrics.score === null ? "—" : number.format(metrics.score) + "%";
   field(".score-note").textContent = metrics.graded ? `${metrics.graded} exercício(s) com nota` : "Sem exercícios avaliados";
   const next = course.next;
-  if (next && !metrics.completed.has(next.lesson)) field(".next").textContent = next.text;
+  const reminders = [];
+  if (next && !metrics.completed.has(next.lesson)) reminders.push(next.text);
+  const pending = (course.baseline?.pending ?? []).filter(lesson => !metrics.completed.has(lesson));
+  if (pending.length) reminders.push("Exercício pendente · Aula " + pending.join(", ") + ".");
+  field(".next").textContent = reminders.join(" ");
   if (course.schedule?.length) {
     field(".schedule").hidden = false;
     for (const step of course.schedule) {
